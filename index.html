@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyber Attack Statistics Visualizer</title>
+
+  <!-- Chart.js CDN (works offline if you add it locally) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-3d" aria-hidden="true"></div>
+        <h1>Cyber Attack Visualizer</h1>
+      </div>
+      <div class="controls">
+        <label class="small">Time range
+          <select id="rangeSelect" aria-label="Time range">
+            <option value="6">Last 6 months</option>
+            <option value="12" selected>Last 12 months</option>
+            <option value="24">Last 24 months</option>
+          </select>
+        </label>
+        <button id="toggleLive" class="btn">Start live</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <section class="card" id="countryCard">
+        <div class="card-head">
+          <h2>Attacks by Country</h2>
+          <div class="card-actions">
+            <button id="exportCountries" class="icon-btn" title="Export CSV">⤓ CSV</button>
+          </div>
+        </div>
+        <canvas id="countryChart" aria-label="Bar chart of attacks by country" role="img"></canvas>
+      </section>
+
+      <section class="card" id="typeCard">
+        <div class="card-head">
+          <h2>Types of Attacks</h2>
+          <div class="card-actions">
+            <button id="toggleTypeChart" class="icon-btn" title="Toggle donut/treemap">Toggle</button>
+          </div>
+        </div>
+        <canvas id="typeChart" aria-label="Doughnut chart of attack types" role="img"></canvas>
+      </section>
+
+      <section class="card wide" id="timelineCard">
+        <div class="card-head">
+          <h2>Attack Timeline</h2>
+          <div class="card-actions">
+            <button id="exportTimeline" class="icon-btn" title="Export CSV">⤓ CSV</button>
+            <button id="downloadPNG" class="icon-btn" title="Download PNG">🖼</button>
+          </div>
+        </div>
+        <canvas id="timelineChart" aria-label="Line chart showing timeline of attacks" role="img"></canvas>
+      </section>
+
+      <aside class="card info" id="insightsCard" aria-live="polite">
+        <h3>Insights</h3>
+        <ul id="insightsList">
+          <!-- Filled by script -->
+        </ul>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <small>Local demo data · Built with HTML/CSS/JS · No backend required</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
